@@ -500,6 +500,90 @@
     font-style:italic;
     text-align:center;
   }
+  /* ===== observatory alcove + music-box expansion ===== */
+  .scene-svg{position:absolute;inset:0;display:block;width:100%;height:100%;
+    transition:opacity .65s ease,transform .65s ease}
+  #scene{position:relative}
+  #alcoveScene{opacity:0;pointer-events:none;transform:translateX(26px) scale(1.015)}
+  .stage.in-alcove #scene{opacity:0;pointer-events:none;transform:translateX(-26px) scale(.99)}
+  .stage.in-alcove #alcoveScene{opacity:1;pointer-events:auto;transform:none}
+  .area-nav{
+    position:absolute;right:16px;bottom:16px;z-index:8;
+    display:none;align-items:center;gap:8px;
+    padding:10px 15px;border-radius:999px;
+    background:linear-gradient(180deg,rgba(90,60,23,.96),rgba(48,30,10,.97));
+    border:1px solid var(--brass-bright);color:#fff3d6;
+    box-shadow:0 10px 28px rgba(0,0,0,.62),0 0 0 3px rgba(0,0,0,.18);
+  }
+  .area-nav.show{display:inline-flex;animation:navIn .55s cubic-bezier(.2,1.25,.35,1)}
+  .area-nav .nav-arrow{font-size:19px;line-height:1;color:var(--brass-bright)}
+  @keyframes navIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .area-label{
+    position:absolute;left:16px;top:14px;z-index:7;pointer-events:none;
+    padding:7px 12px;border-radius:999px;font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;color:#ffe9b8;background:rgba(12,7,3,.58);
+    border:1px solid rgba(240,196,106,.45);backdrop-filter:blur(3px);
+  }
+  .stage-veil{
+    position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at 50% 50%,rgba(255,233,176,.28),rgba(5,3,1,.96) 72%);
+    transition:opacity .34s ease;
+  }
+  .stage-veil.show{opacity:1}
+  .alcove-moon-glow{animation:lampPulse 4.6s ease-in-out infinite}
+  .telescope-star{animation:twinkle 2.2s ease-in-out infinite}
+  .music-note-float{animation:noteFloat 3.8s ease-in-out infinite}
+  @keyframes noteFloat{
+    0%,100%{transform:translateY(0);opacity:.28}
+    50%{transform:translateY(-13px);opacity:.9}
+  }
+  .lens-case-lid{transition:transform 1s cubic-bezier(.2,.8,.25,1);
+    transform-box:fill-box;transform-origin:0% 100%}
+  .music-solved .lens-case-lid{transform:rotate(-58deg)}
+  .lens-glint{opacity:0;transition:opacity .8s ease}
+  .music-solved .lens-glint{opacity:1}
+  .letter-paper{
+    margin:16px auto 4px;max-width:500px;padding:20px 24px;text-align:left;
+    color:#38200a;background:
+      repeating-linear-gradient(180deg,transparent 0 27px,rgba(122,100,56,.16) 28px),
+      linear-gradient(160deg,#f4e7c6,#e2cfa4);
+    border:1px solid #a8894f;border-radius:4px 14px 5px 12px;
+    box-shadow:0 16px 34px rgba(0,0,0,.5);transform:rotate(-.6deg);
+    font-size:17px;line-height:28px;
+  }
+  .letter-paper .signature{text-align:right;font-style:italic;margin-top:8px}
+  .melody-progress{display:flex;gap:9px;justify-content:center;margin:16px 0 6px}
+  .melody-progress span{
+    width:15px;height:15px;border-radius:50%;border:2px solid var(--brass);
+    background:rgba(0,0,0,.4);transition:all .25s ease;
+  }
+  .melody-progress span.lit{
+    background:var(--brass-bright);box-shadow:0 0 16px rgba(240,196,106,.95);
+    transform:scale(1.18);
+  }
+  .bell-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+  .bell-btn{
+    width:104px;min-height:112px;border-radius:18px;padding:12px 8px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  }
+  .bell-btn .bell-icon{font-size:31px;line-height:1;color:var(--brass-bright);
+    text-shadow:0 0 16px rgba(240,196,106,.45)}
+  .bell-btn .bell-name{font-variant:small-caps;letter-spacing:.08em;font-size:16px}
+  .bell-btn .bell-note{font-size:11px;letter-spacing:.18em;color:var(--ink-dim)}
+  .bell-btn.ringing{animation:bellRing .48s ease}
+  @keyframes bellRing{
+    0%,100%{transform:rotate(0)}
+    25%{transform:rotate(-4deg) scale(1.04)}
+    55%{transform:rotate(3deg)}
+    78%{transform:rotate(-1.5deg)}
+  }
+  .music-box-art{width:min(330px,88%);height:auto;margin:6px auto 0;display:block;
+    filter:drop-shadow(0 14px 24px rgba(0,0,0,.58))}
+  .story-choice-note{font-size:13px;color:var(--ink-dim);font-style:italic}
+  @media (prefers-reduced-motion:reduce){
+    .scene-svg,.area-nav,.stage-veil{transition:none}
+    .gear-spin,.pendulum,.flame,.dust-dot,.music-note-float{animation:none}
+  }
   @media (max-width:640px){
     body{padding:8px 6px 20px}
     header.hud{padding:8px 10px}
@@ -507,6 +591,10 @@
     .keypad-grid{grid-template-columns:repeat(3,64px)}
     .ring-unit svg{width:104px;height:104px}
     .modal{padding:20px 16px}
+    .area-nav{right:9px;bottom:9px;padding:8px 11px;font-size:13px}
+    .area-label{left:9px;top:9px;font-size:10px;padding:5px 8px}
+    .bell-btn{width:calc(50% - 8px);min-height:98px}
+    .letter-paper{padding:16px 18px;font-size:15.5px}
   }
 </style>
 </head>
@@ -528,7 +616,7 @@
 <main class="stage-wrap">
   <div class="stage-frame">
     <div class="stage" id="stage">
-      <svg id="scene" viewBox="0 0 1200 675" role="img"
+      <svg id="scene" class="scene-svg" viewBox="0 0 1200 675" role="img"
            aria-label="A candlelit clockmaker's workshop at night. Click objects to examine them.">
         <defs>
           <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
@@ -1141,6 +1229,328 @@
         <rect class="room-tint" x="0" y="0" width="1200" height="675" fill="#3a2a7a"/>
         <rect x="0" y="0" width="1200" height="675" fill="url(#vignette)" pointer-events="none"/>
       </svg>
+
+      <!-- ======= observatory alcove (second area) ======= -->
+      <svg id="alcoveScene" class="scene-svg" viewBox="0 0 1200 675" role="img"
+           aria-label="Mara's observatory alcove, with a telescope, a music box and a letter. Click objects to examine them.">
+        <defs>
+          <linearGradient id="alcoveWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#22304d"/>
+            <stop offset=".58" stop-color="#2b2a3d"/>
+            <stop offset="1" stop-color="#1d1828"/>
+          </linearGradient>
+          <linearGradient id="alcoveFloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3b2a3a"/>
+            <stop offset="1" stop-color="#17101d"/>
+          </linearGradient>
+          <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#eaf0ff" stop-opacity=".85"/>
+            <stop offset=".45" stop-color="#9db8ff" stop-opacity=".28"/>
+            <stop offset="1" stop-color="#9db8ff" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="mirrorGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#dbeafe"/>
+            <stop offset=".42" stop-color="#7d9bff"/>
+            <stop offset=".72" stop-color="#31427e"/>
+            <stop offset="1" stop-color="#bcd2ff"/>
+          </linearGradient>
+          <clipPath id="domeClip">
+            <path d="M318 430 L318 206 Q318 58 520 58 Q722 58 722 206 L722 430 Z"/>
+          </clipPath>
+        </defs>
+
+        <rect width="1200" height="478" fill="url(#alcoveWall)"/>
+        <rect width="1200" height="478" fill="url(#wallStars)" opacity=".72"/>
+        <g stroke="#121a2e" stroke-width="2" opacity=".58">
+          <line x1="0" y1="119" x2="1200" y2="119"/>
+          <line x1="0" y1="238" x2="1200" y2="238"/>
+          <line x1="0" y1="357" x2="1200" y2="357"/>
+        </g>
+        <rect y="444" width="1200" height="34" fill="#24182c"/>
+        <rect y="444" width="1200" height="5" fill="#8a6428"/>
+        <polygon points="0,478 1200,478 1200,675 0,675" fill="url(#alcoveFloor)"/>
+        <g stroke="#0d0814" stroke-width="2.4" opacity=".68">
+          <line x1="0" y1="518" x2="1200" y2="518"/>
+          <line x1="0" y1="564" x2="1200" y2="564"/>
+          <line x1="0" y1="618" x2="1200" y2="618"/>
+          <line x1="190" y1="478" x2="92" y2="675"/>
+          <line x1="500" y1="478" x2="470" y2="675"/>
+          <line x1="820" y1="478" x2="870" y2="675"/>
+          <line x1="1080" y1="478" x2="1160" y2="675"/>
+        </g>
+        <ellipse cx="598" cy="632" rx="342" ry="40" fill="#26365e" stroke="#101a3d" stroke-width="4"/>
+        <ellipse cx="598" cy="632" rx="306" ry="31" fill="none" stroke="#c9973f" stroke-width="1.6" opacity=".62"/>
+        <g fill="#f0c46a" opacity=".72">
+          <circle cx="392" cy="632" r="3"/><circle cx="520" cy="618" r="2.4"/>
+          <circle cx="674" cy="646" r="3"/><circle cx="796" cy="626" r="2.4"/>
+        </g>
+
+        <!-- return arch -->
+        <g class="hotspot" data-action="alcoveReturn" tabindex="0" role="button" aria-label="Return to the workshop">
+          <title>Back to the workshop</title>
+          <path d="M54 622 L54 224 Q54 132 142 132 Q230 132 230 224 L230 622Z" fill="#0b0714"/>
+          <path d="M76 622 L76 232 Q76 154 142 154 Q208 154 208 232 L208 622Z" fill="#2a1a10"/>
+          <path d="M76 622 L76 232 Q76 154 142 154 Q208 154 208 232 L208 622" fill="none" stroke="url(#woodGrad)" stroke-width="12"/>
+          <g opacity=".82">
+            <circle cx="142" cy="268" r="38" fill="#e9dcbc" stroke="url(#brassGrad)" stroke-width="6"/>
+            <line x1="142" y1="268" x2="142" y2="240" stroke="#38200a" stroke-width="5" stroke-linecap="round"/>
+            <line x1="142" y1="268" x2="162" y2="280" stroke="#38200a" stroke-width="4" stroke-linecap="round"/>
+            <rect x="104" y="356" width="76" height="150" rx="8" fill="#160d05" stroke="#7d5a26" stroke-width="3"/>
+            <circle cx="142" cy="452" r="19" fill="url(#brassGrad)"/>
+          </g>
+          <polygon points="82,622 202,622 238,675 46,675" fill="#ffcf7a" opacity=".13"/>
+          <text x="142" y="112" text-anchor="middle" font-size="15" letter-spacing="4"
+                fill="#e8cf9a" font-family="Georgia,serif">WORKSHOP</text>
+          <rect class="glow" x="46" y="124" width="192" height="506" rx="20"
+                fill="none" stroke="#f0c46a" stroke-width="3"/>
+        </g>
+
+        <!-- dome window -->
+        <g class="hotspot" data-action="telescope" tabindex="0" role="button" aria-label="Telescope beneath the dome window">
+          <title>Telescope</title>
+          <path d="M306 442 L306 206 Q306 46 520 46 Q734 46 734 206 L734 442Z" fill="#0a1024"/>
+          <g clip-path="url(#domeClip)">
+            <rect x="306" y="46" width="428" height="396" fill="url(#nightSky)"/>
+            <g id="alcoveStars"></g>
+            <ellipse class="alcove-moon-glow" cx="604" cy="150" rx="150" ry="118" fill="url(#moonGlow)"/>
+            <circle cx="604" cy="150" r="43" fill="#f6ecd2"/>
+            <circle cx="588" cy="136" r="8" fill="#d8c9a3" opacity=".65"/>
+            <circle cx="620" cy="166" r="6" fill="#d8c9a3" opacity=".55"/>
+            <circle cx="598" cy="174" r="4" fill="#d8c9a3" opacity=".5"/>
+            <path d="M306 398 Q410 344 520 386 Q632 428 734 378 L734 442 L306 442Z" fill="#0c142e"/>
+            <g fill="#060a1c">
+              <polygon points="362,398 382,332 402,398"/>
+              <polygon points="650,402 668,348 686,402"/>
+              <rect x="452" y="382" width="54" height="42"/>
+              <polygon points="444,384 479,354 514,384"/>
+            </g>
+            <g fill="#ffd98a">
+              <rect x="466" y="396" width="8" height="10"/>
+              <rect x="488" y="396" width="8" height="10" opacity=".72"/>
+            </g>
+            <polyline points="372,286 438,214 512,252 584,166 656,226"
+                      fill="none" stroke="#bcd2ff" stroke-width="2" opacity=".66"/>
+            <g fill="#ffffff">
+              <circle class="telescope-star" cx="372" cy="286" r="4"/>
+              <circle class="telescope-star" cx="438" cy="214" r="4.6"/>
+              <circle class="telescope-star" cx="512" cy="252" r="4"/>
+              <circle class="telescope-star" cx="656" cy="226" r="4.6"/>
+            </g>
+          </g>
+          <path d="M306 442 L306 206 Q306 46 520 46 Q734 46 734 206 L734 442"
+                fill="none" stroke="url(#brassGrad)" stroke-width="11"/>
+          <g stroke="#5d4010" stroke-width="6" opacity=".9">
+            <line x1="413" y1="76" x2="413" y2="442"/>
+            <line x1="627" y1="76" x2="627" y2="442"/>
+            <line x1="306" y1="238" x2="734" y2="238"/>
+            <path d="M340 132 Q520 196 700 132" fill="none"/>
+          </g>
+          <rect x="292" y="438" width="456" height="16" rx="5" fill="url(#woodGrad)"/>
+          <!-- telescope -->
+          <g transform="rotate(-24 520 404)">
+            <rect x="404" y="386" width="252" height="38" rx="19" fill="url(#brassGrad)" stroke="#5d4010" stroke-width="3"/>
+            <rect x="474" y="380" width="22" height="50" rx="5" fill="#38200a"/>
+            <rect x="566" y="380" width="22" height="50" rx="5" fill="#38200a"/>
+            <ellipse cx="656" cy="405" rx="17" ry="25" fill="#1b2a5e" stroke="#f0c46a" stroke-width="4"/>
+            <ellipse cx="656" cy="405" rx="8" ry="15" fill="#bcd2ff" opacity=".8"/>
+            <rect x="376" y="394" width="36" height="22" rx="8" fill="#26282e" stroke="#c9973f" stroke-width="2.4"/>
+          </g>
+          <circle cx="520" cy="438" r="17" fill="url(#ironGrad)" stroke="#14161a" stroke-width="2.6"/>
+          <g stroke="#38200a" stroke-width="11" stroke-linecap="round">
+            <line x1="520" y1="448" x2="452" y2="612"/>
+            <line x1="520" y1="448" x2="588" y2="612"/>
+            <line x1="520" y1="448" x2="520" y2="618"/>
+          </g>
+          <g stroke="url(#brassGrad)" stroke-width="4" stroke-linecap="round">
+            <line x1="478" y1="538" x2="562" y2="538"/>
+            <line x1="520" y1="520" x2="520" y2="600"/>
+          </g>
+          <rect class="glow" x="296" y="38" width="448" height="592" rx="24"
+                fill="none" stroke="#f0c46a" stroke-width="3"/>
+        </g>
+
+        <!-- hanging orrery -->
+        <g aria-hidden="true">
+          <line x1="838" y1="0" x2="838" y2="76" stroke="#8a6428" stroke-width="3"/>
+          <circle cx="838" cy="104" r="27" fill="url(#brassGrad)" stroke="#5d4010" stroke-width="2.4"/>
+          <ellipse cx="838" cy="104" rx="92" ry="27" fill="none" stroke="#8a6428" stroke-width="2.4" transform="rotate(-12 838 104)"/>
+          <ellipse cx="838" cy="104" rx="64" ry="19" fill="none" stroke="#5a6fb8" stroke-width="2" transform="rotate(18 838 104)"/>
+          <circle cx="914" cy="84" r="12" fill="#8fc2ff" stroke="#dbeafe" stroke-width="2"/>
+          <circle cx="782" cy="126" r="9" fill="#c98a94" stroke="#e8cf9a" stroke-width="1.6"/>
+          <circle cx="866" cy="76" r="7" fill="#9fe8a8"/>
+          <g transform="translate(838,104) scale(.42)"><use href="#gearShape" class="gear-spin slow"/></g>
+        </g>
+
+        <!-- letter desk and shelves -->
+        <g>
+          <rect x="790" y="190" width="356" height="12" rx="3" fill="url(#woodGrad)"/>
+          <rect x="790" y="282" width="356" height="12" rx="3" fill="url(#woodGrad)"/>
+          <use href="#bookShape" transform="translate(824,160)" fill="#274a5e"/>
+          <use href="#bookShape" transform="translate(846,158) rotate(4)" fill="#6e2a3a"/>
+          <use href="#bookShape" transform="translate(868,161) rotate(-3)" fill="#3d5a2a"/>
+          <use href="#jarShape" transform="translate(912,164)"/>
+          <g transform="translate(968,154)">
+            <circle r="27" fill="#101a3d" stroke="url(#brassGrad)" stroke-width="5"/>
+            <path d="M-18 12 Q0-20 18 12 Q0 2-18 12Z" fill="#bcd2ff" opacity=".85"/>
+            <circle cx="10" cy="-12" r="4" fill="#fff"/>
+          </g>
+          <use href="#bookShape" transform="translate(1044,160)" fill="#5a3a6e"/>
+          <use href="#bookShape" transform="translate(1066,162) rotate(5)" fill="#7a5514"/>
+          <use href="#jarShape" transform="translate(1112,164) scale(.9)"/>
+          <g transform="translate(830,254) scale(.46)"><use href="#gearShape" class="gear-spin rev"/></g>
+          <use href="#bookShape" transform="translate(894,252)" fill="#6e2a2a"/>
+          <use href="#bookShape" transform="translate(916,254) rotate(-5)" fill="#274a5e"/>
+          <g transform="translate(974,250)">
+            <path d="M-34 30 L-24-28 L24-28 L34 30Z" fill="#26365e" stroke="#101a3d" stroke-width="2.4"/>
+            <path d="M-24-28 Q0-48 24-28" fill="none" stroke="url(#brassGrad)" stroke-width="5"/>
+            <circle cy="2" r="15" fill="#f6ecd2"/>
+            <circle cx="-6" cy="-4" r="13" fill="#26365e"/>
+          </g>
+          <use href="#jarShape" transform="translate(1048,256) scale(.86)"/>
+          <use href="#bookShape" transform="translate(1102,252)" fill="#3d5a2a"/>
+        </g>
+        <g>
+          <ellipse cx="968" cy="624" rx="176" ry="15" fill="#000" opacity=".46" filter="url(#softShadow)"/>
+          <rect x="790" y="456" width="356" height="18" rx="5" fill="url(#woodGrad)"/>
+          <rect x="806" y="474" width="324" height="118" fill="#24182c" stroke="#0d0814" stroke-width="3"/>
+          <rect x="824" y="492" width="128" height="82" rx="5" fill="none" stroke="#7d5a26" stroke-width="2.2"/>
+          <rect x="984" y="492" width="128" height="82" rx="5" fill="none" stroke="#7d5a26" stroke-width="2.2"/>
+          <circle cx="888" cy="533" r="6" fill="url(#brassGrad)"/>
+          <circle cx="1048" cy="533" r="6" fill="url(#brassGrad)"/>
+          <rect x="818" y="592" width="24" height="34" fill="#17101d"/>
+          <rect x="1094" y="592" width="24" height="34" fill="#17101d"/>
+        </g>
+
+        <!-- Mara's letter -->
+        <g class="hotspot" data-action="alcoveLetter" tabindex="0" role="button" aria-label="Mara's letter">
+          <title>Mara's letter</title>
+          <g transform="translate(888,430) rotate(-5)">
+            <rect x="-58" y="-34" width="116" height="72" rx="4" fill="#f0e2c4" stroke="#a8894f" stroke-width="2.4"/>
+            <path d="M-58-34 L0 8 L58-34" fill="none" stroke="#a8894f" stroke-width="2.2"/>
+            <circle cx="0" cy="8" r="13" fill="#6e2a3a" stroke="#3d1216" stroke-width="2"/>
+            <path d="M0-1 l2.6 6 6.4.4-4.8 4 1.6 6.2L0 12l-5.8 3.6 1.6-6.2-4.8-4 6.4-.4z" fill="#f0c46a"/>
+            <g stroke="#7a6438" stroke-width="2" opacity=".72">
+              <line x1="-42" y1="24" x2="42" y2="24"/>
+              <line x1="-34" y1="31" x2="34" y2="31"/>
+            </g>
+          </g>
+          <path d="M852 456 q36-18 72 0" fill="none" stroke="#c9973f" stroke-width="3" opacity=".55"/>
+          <rect class="glow" x="820" y="386" width="136" height="82" rx="12"
+                fill="none" stroke="#f0c46a" stroke-width="3"/>
+        </g>
+
+        <!-- mirror -->
+        <g class="hotspot" data-action="mirror" tabindex="0" role="button" aria-label="Silver mirror">
+          <title>Silver mirror</title>
+          <g transform="translate(1038,382)">
+            <ellipse rx="48" ry="68" fill="url(#mirrorGrad)" stroke="url(#brassGrad)" stroke-width="7"/>
+            <ellipse rx="37" ry="57" fill="none" stroke="#eaf0ff" stroke-width="1.6" opacity=".65"/>
+            <path d="M-28 42 Q-4-34 28-48 Q8 8-12 50Z" fill="#ffffff" opacity=".28"/>
+            <circle cx="-14" cy="-24" r="4" fill="#fff"/>
+            <circle cx="17" cy="8" r="3" fill="#fff" opacity=".85"/>
+            <path d="M0 68 L0 86 M-24 92 L24 92" stroke="url(#brassGrad)" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <rect class="glow" x="982" y="304" width="112" height="176" rx="18"
+                fill="none" stroke="#f0c46a" stroke-width="3"/>
+        </g>
+
+        <!-- plant -->
+        <g class="hotspot" data-action="plant" tabindex="0" role="button" aria-label="Night-blooming plant">
+          <title>Night-blooming plant</title>
+          <ellipse cx="1128" cy="620" rx="54" ry="10" fill="#000" opacity=".42"/>
+          <path d="M1092 548 L1164 548 L1152 618 L1104 618Z" fill="#5e2a24" stroke="#2c0d10" stroke-width="2.6"/>
+          <rect x="1086" y="536" width="84" height="18" rx="5" fill="#7a3a2e" stroke="#2c0d10" stroke-width="2.2"/>
+          <g fill="none" stroke="#3d7a4a" stroke-width="6" stroke-linecap="round">
+            <path d="M1128 540 Q1102 486 1068 468"/>
+            <path d="M1128 540 Q1124 478 1104 440"/>
+            <path d="M1128 540 Q1148 484 1180 462"/>
+            <path d="M1128 540 Q1158 500 1172 500"/>
+          </g>
+          <g fill="#4f9a5e">
+            <ellipse cx="1064" cy="464" rx="22" ry="10" transform="rotate(-28 1064 464)"/>
+            <ellipse cx="1102" cy="434" rx="24" ry="11" transform="rotate(-58 1102 434)"/>
+            <ellipse cx="1182" cy="458" rx="22" ry="10" transform="rotate(24 1182 458)"/>
+            <ellipse cx="1176" cy="498" rx="19" ry="9" transform="rotate(8 1176 498)"/>
+          </g>
+          <g>
+            <circle cx="1104" cy="428" r="13" fill="#f6ecd2"/>
+            <circle cx="1094" cy="438" r="10" fill="#e8cf9a"/>
+            <circle cx="1115" cy="438" r="10" fill="#e8cf9a"/>
+            <circle cx="1104" cy="438" r="6" fill="#c9973f"/>
+          </g>
+          <rect class="glow" x="1048" y="414" width="148" height="216" rx="18"
+                fill="none" stroke="#f0c46a" stroke-width="3"/>
+        </g>
+
+        <!-- music box and lens case -->
+        <g>
+          <ellipse cx="598" cy="628" rx="150" ry="15" fill="#000" opacity=".5" filter="url(#softShadow)"/>
+          <path d="M522 620 L546 512 L650 512 L674 620Z" fill="#24182c" stroke="#0d0814" stroke-width="3"/>
+          <rect x="512" y="496" width="172" height="22" rx="6" fill="url(#woodGrad)" stroke="#170b02" stroke-width="2.4"/>
+          <rect x="552" y="538" width="92" height="58" rx="7" fill="none" stroke="#7d5a26" stroke-width="2.2"/>
+          <circle cx="598" cy="567" r="7" fill="url(#brassGrad)"/>
+        </g>
+        <g class="hotspot" data-action="musicBox" tabindex="0" role="button" aria-label="Music box and lens case">
+          <title>Music box</title>
+          <ellipse class="lamp-glow" cx="598" cy="438" rx="132" ry="88" fill="url(#candleGlow)" opacity=".72"/>
+          <g font-family="Georgia,serif" fill="#ffe9b8">
+            <text class="music-note-float" x="500" y="402" font-size="30">♪</text>
+            <text class="music-note-float" x="548" y="366" font-size="24" style="animation-delay:-1.2s">♫</text>
+            <text class="music-note-float" x="648" y="382" font-size="28" style="animation-delay:-2.1s">♪</text>
+            <text class="music-note-float" x="690" y="430" font-size="22" style="animation-delay:-.6s">♩</text>
+          </g>
+          <!-- lens case behind the box -->
+          <g transform="translate(598,470)">
+            <rect x="-72" y="-18" width="144" height="34" rx="9" fill="#101a3d" stroke="url(#brassGrad)" stroke-width="3"/>
+            <rect x="-58" y="-9" width="116" height="17" rx="7" fill="#060a1c"/>
+            <g class="lens-glint">
+              <ellipse cx="0" cy="0" rx="34" ry="10" fill="url(#crystalGrad)" stroke="#dbeafe" stroke-width="2"/>
+              <path d="M-24 0 Q0-12 24 0 Q0 10-24 0Z" fill="#ffffff" opacity=".5"/>
+            </g>
+            <g class="lens-case-lid">
+              <rect x="-72" y="-42" width="144" height="27" rx="9" fill="#26365e" stroke="url(#brassGrad)" stroke-width="3"/>
+              <path d="M0-36 l3 7 7.5.5-5.6 4.7 1.8 7.3L0-20.6l-6.7 4.1 1.8-7.3-5.6-4.7L-3-29z" fill="#f0c46a"/>
+            </g>
+          </g>
+          <!-- music box body -->
+          <g transform="translate(598,468)">
+            <rect x="-58" y="-6" width="116" height="42" rx="9" fill="url(#woodGrad)" stroke="#170b02" stroke-width="3"/>
+            <rect x="-58" y="-6" width="116" height="12" rx="6" fill="#7d5a26"/>
+            <circle cx="-34" cy="17" r="11" fill="#101a3d" stroke="url(#brassGrad)" stroke-width="3"/>
+            <circle cx="0" cy="17" r="11" fill="#101a3d" stroke="url(#brassGrad)" stroke-width="3"/>
+            <circle cx="34" cy="17" r="11" fill="#101a3d" stroke="url(#brassGrad)" stroke-width="3"/>
+            <g fill="#f0c46a">
+              <path d="M-34 9 l2.2 5 5.4.4-4 3.4 1.3 5.2-4.9-3-4.9 3 1.3-5.2-4-3.4 5.4-.4z"/>
+              <path d="M0 9 l2.2 5 5.4.4-4 3.4 1.3 5.2-4.9-3-4.9 3 1.3-5.2-4-3.4 5.4-.4z"/>
+              <path d="M34 9 l2.2 5 5.4.4-4 3.4 1.3 5.2-4.9-3-4.9 3 1.3-5.2-4-3.4 5.4-.4z"/>
+            </g>
+            <path d="M58 8 q28-4 28 14 q0 16-24 14" fill="none" stroke="url(#brassGrad)" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="86" cy="22" r="8" fill="url(#brassGrad)" stroke="#5d4010" stroke-width="2"/>
+          </g>
+          <rect class="glow" x="486" y="344" width="224" height="176" rx="20"
+                fill="none" stroke="#f0c46a" stroke-width="3"/>
+        </g>
+
+        <!-- candles -->
+        <g aria-hidden="true">
+          <ellipse class="lamp-glow" cx="782" cy="420" rx="58" ry="52" fill="url(#candleGlow)"/>
+          <rect x="774" y="424" width="16" height="34" rx="3" fill="#f0e2c4"/>
+          <path class="flame" d="M782 398 Q792 412 782 426 Q772 412 782 398Z" fill="#ffb84d"/>
+          <ellipse class="lamp-glow" cx="754" cy="448" rx="44" ry="40" fill="url(#candleGlow)"/>
+          <rect x="748" y="448" width="13" height="26" rx="3" fill="#e2d0a8"/>
+          <path class="flame" d="M754 428 Q762 439 754 450 Q746 439 754 428Z" fill="#ffb84d"/>
+        </g>
+
+        <g id="alcoveDust"></g>
+        <rect width="1200" height="675" fill="url(#vignette)" pointer-events="none"/>
+      </svg>
+
+      <div class="area-label" id="areaLabel">Workshop</div>
+      <button class="area-nav" id="areaNavBtn" type="button" aria-label="Go to the observatory alcove">
+        <span id="areaNavText">Observatory alcove</span>
+        <span class="nav-arrow" aria-hidden="true">→</span>
+      </button>
+      <div class="stage-veil" id="stageVeil" aria-hidden="true"></div>
     </div>
   </div>
 </main>
@@ -1157,7 +1567,7 @@
   </div>
 </div>
 
-<footer class="credit">One room, three locks, and the minute Elias never forgot. Every clue is in the room.</footer>
+<footer class="credit">Two rooms, four locks, and the minute Elias never forgot. Every clue is in the rooms.</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <!-- ======= intro ======= -->
@@ -1167,11 +1577,11 @@
     <p>Old Elias Thorne locked his workshop every night for fifty years —
        and tonight, by some clerical error of fate, you are locked <em>inside</em> it.</p>
     <p>The door wants a four-digit code. Elias, being Elias, hid the way out
-       behind <strong>three chained locks</strong>: a keypad drawer, his beloved
-       grandfather clock and the safe it guards, and the star projector he
-       built for Mara.</p>
+       behind <strong>four chained locks</strong>: a keypad drawer, his beloved
+       grandfather clock and the safe it guards, Mara's music box in the
+       observatory alcove, and the star projector he built for her.</p>
     <p class="fine">Click objects to examine and use them. Everything you need
-       is in the room. Dawn is coming — how fast can you get out?</p>
+       is in the workshop and its alcove. Dawn is coming — how fast can you get out?</p>
     <div class="row">
       <button class="primary" id="startBtn" type="button">Begin the night</button>
     </div>
@@ -1301,6 +1711,85 @@
   </div>
 </div>
 
+<!-- ======= Mara's letter ======= -->
+<div class="overlay" id="letterOverlay">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <h2 id="letterTitle">Mara's Letter</h2>
+    <div class="letter-paper">
+      <p>My dearest Elias,</p>
+      <p>When the projector forgets how to see, do not force its crystal.
+         Give it back its lens, and let my music box remember for you:
+         <strong>moon, star, river, star, dawn</strong>.</p>
+      <p>You always said a clock keeps time. Darling, it only borrows it.
+         Spend the rest looking up.</p>
+      <p class="signature">— Mara, 11:47</p>
+    </div>
+    <p class="story-choice-note">The seal is a tiny brass star. The paper still smells faintly of lavender.</p>
+    <div class="row">
+      <button class="primary" data-close type="button">Fold it gently</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= music box melody ======= -->
+<div class="overlay" id="musicOverlay">
+  <div class="modal wide" id="musicModal" role="dialog" aria-modal="true" aria-labelledby="musicTitle">
+    <h2 id="musicTitle">Mara's Music Box</h2>
+    <p class="fine" id="musicSub">Five porcelain bells guard the star lens.
+       Ring Mara's lullaby in order; a wrong note lets the tune fall silent.</p>
+    <svg class="music-box-art" viewBox="0 0 360 150" aria-hidden="true">
+      <ellipse cx="180" cy="132" rx="132" ry="13" fill="#000" opacity=".42"/>
+      <rect x="76" y="72" width="208" height="58" rx="14" fill="url(#woodGrad)" stroke="#170b02" stroke-width="3"/>
+      <rect x="76" y="72" width="208" height="18" rx="9" fill="#7d5a26"/>
+      <path d="M92 72 Q180 18 268 72" fill="none" stroke="url(#brassGrad)" stroke-width="7"/>
+      <circle cx="126" cy="104" r="17" fill="#101a3d" stroke="url(#brassGrad)" stroke-width="4"/>
+      <circle cx="180" cy="104" r="17" fill="#101a3d" stroke="url(#brassGrad)" stroke-width="4"/>
+      <circle cx="234" cy="104" r="17" fill="#101a3d" stroke="url(#brassGrad)" stroke-width="4"/>
+      <g fill="#f0c46a" font-family="Georgia,serif" font-size="25" text-anchor="middle">
+        <text x="126" y="113">☾</text>
+        <text x="180" y="113">★</text>
+        <text x="234" y="113">≈</text>
+      </g>
+      <path d="M284 88 q42-6 42 22 q0 25-38 22" fill="none" stroke="url(#brassGrad)" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="326" cy="110" r="11" fill="url(#brassGrad)" stroke="#5d4010" stroke-width="2.4"/>
+      <g fill="#ffe9b8" font-family="Georgia,serif">
+        <text x="92" y="48" font-size="27">♪</text>
+        <text x="238" y="38" font-size="22">♫</text>
+        <text x="282" y="64" font-size="19">♩</text>
+      </g>
+    </svg>
+    <div class="melody-progress" id="melodyProgress" aria-label="Melody progress">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="bell-row" id="bellRow">
+      <button class="bell-btn" type="button" data-bell="moon" aria-label="Ring the moon bell">
+        <span class="bell-icon" aria-hidden="true">☾</span>
+        <span class="bell-name">Moon</span><span class="bell-note">C</span>
+      </button>
+      <button class="bell-btn" type="button" data-bell="star" aria-label="Ring the star bell">
+        <span class="bell-icon" aria-hidden="true">★</span>
+        <span class="bell-name">Star</span><span class="bell-note">E</span>
+      </button>
+      <button class="bell-btn" type="button" data-bell="river" aria-label="Ring the river bell">
+        <span class="bell-icon" aria-hidden="true">≈</span>
+        <span class="bell-name">River</span><span class="bell-note">G</span>
+      </button>
+      <button class="bell-btn" type="button" data-bell="comet" aria-label="Ring the comet bell">
+        <span class="bell-icon" aria-hidden="true">☄</span>
+        <span class="bell-name">Comet</span><span class="bell-note">D</span>
+      </button>
+      <button class="bell-btn" type="button" data-bell="dawn" aria-label="Ring the dawn bell">
+        <span class="bell-icon" aria-hidden="true">☀</span>
+        <span class="bell-name">Dawn</span><span class="bell-note">A</span>
+      </button>
+    </div>
+    <div class="row">
+      <button id="musicResetBtn" type="button">Let the tune rest</button>
+      <button data-close type="button">Step back</button>
+    </div>
+  </div>
+</div>
+
 <!-- ======= hint ======= -->
 <div class="overlay" id="hintOverlay">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="hintTitle">
@@ -1319,14 +1808,16 @@
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="endTitle">
     <h2 id="endTitle">Dawn</h2>
     <p>The lock sighs, the door swings wide, and the first light of morning
-       pours over fifty years of ticking. Behind you, Miso the cat stretches,
-       unimpressed. You are out — and somewhere, Elias is smiling.</p>
+       pours over fifty years of ticking. On the desk, the photograph catches
+       the sun; in the alcove, Mara's music box plays its last soft note to an
+       empty room. Behind you, Miso the cat stretches, unimpressed. You are
+       out — and somewhere, Elias is smiling.</p>
     <div class="rating-big" id="ratingBig">S</div>
     <p class="fine" id="ratingLine">A flawless escape.</p>
     <div class="end-stats">
       <div class="stat"><span class="label">Time</span><span class="value" id="endTime">00:00</span></div>
       <div class="stat"><span class="label">Hints</span><span class="value" id="endHints">0</span></div>
-      <div class="stat"><span class="label">Locks</span><span class="value">3 / 3</span></div>
+      <div class="stat"><span class="label">Locks</span><span class="value">4 / 4</span></div>
     </div>
     <div class="row">
       <button class="primary" id="playAgainBtn" type="button">Lock me in again</button>
@@ -1338,7 +1829,7 @@
 "use strict";
 /* ============================================================
    The Clockmaker's Last Night
-   A single-room, three-lock escape game. No external requests:
+   A two-room, four-lock escape game. No external requests:
    all art is inline SVG, all sound is synthesized WebAudio.
    ============================================================ */
 const $  = (sel, root) => (root || document).querySelector(sel);
@@ -1377,6 +1868,14 @@ const ITEMS = {
     icon: '<svg viewBox="-24 -32 48 64" aria-hidden="true">' +
       '<polygon points="0,-28 16,0 0,28 -16,0" fill="#8fc2ff" stroke="#dbeafe" stroke-width="2.4"/>' +
       '<polygon points="0,-28 0,28 -16,0" fill="#ffffff" opacity=".4"/></svg>'
+  },
+  starLens: {
+    name: "Star lens",
+    blurb: "Mara's projector lens, cool and perfectly clear. Held to the candle, it gathers the flame into a tiny, obedient star.",
+    icon: '<svg viewBox="-36 -24 72 48" aria-hidden="true">' +
+      '<ellipse rx="31" ry="17" fill="#8fc2ff" opacity=".55" stroke="#dbeafe" stroke-width="2.6"/>' +
+      '<ellipse rx="19" ry="9" fill="#ffffff" opacity=".38"/>' +
+      '<path d="M0-13 l2.4 6 6.4.4-4.8 4 1.6 6.2L0 8.8l-5.6 3.8 1.6-6.2-4.8-4 6.4-.4z" fill="#f0c46a"/></svg>'
   }
 };
 
@@ -1391,6 +1890,12 @@ function freshState() {
     timeSet: false,
     safeRevealed: false,
     safeOpen: false,
+    area: "workshop",
+    alcoveUnlocked: false,
+    letterRead: false,
+    musicProgress: 0,
+    musicSolved: false,
+    lensIn: false,
     crystalIn: false,
     ringsAligned: false,
     doorCodeKnown: false,
@@ -1522,6 +2027,31 @@ const AudioBox = {
       this.tone(base, 0.16, { type: "sine", gain: 0.05, delay: d, slideTo: base * 1.35 });
       this.tone(base * 1.2, 0.12, { type: "sine", gain: 0.04, delay: d + 0.13, slideTo: base * 0.95 });
     });
+  },
+  bell(freq) {
+    this.tone(freq, 1.35, { type: "sine", gain: 0.18 });
+    this.tone(freq * 2.01, 0.82, { type: "sine", gain: 0.07, delay: 0.012 });
+    this.tone(freq * 2.99, 0.42, { type: "sine", gain: 0.032, delay: 0.02 });
+    this.noise(0.045, 4200, { gain: 0.025, filterType: "highpass" });
+  },
+  melodyComplete() {
+    [523.25, 659.25, 783.99, 659.25, 880].forEach((f, i) =>
+      this.bellAt(f, i * 0.19));
+    this.tone(1046.5, 1.8, { type: "sine", gain: 0.1, delay: 1.02 });
+    this.tone(1567.98, 1.1, { type: "sine", gain: 0.045, delay: 1.1 });
+  },
+  bellAt(freq, delay) {
+    this.tone(freq, 1.25, { type: "sine", gain: 0.15, delay });
+    this.tone(freq * 2.01, 0.72, { type: "sine", gain: 0.055, delay: delay + 0.012 });
+  },
+  whoosh() {
+    this.noise(0.62, 780, { gain: 0.075, filterType: "bandpass" });
+    this.tone(196, 0.62, { type: "sine", gain: 0.045, slideTo: 392 });
+  },
+  lens() {
+    this.tone(1318.51, 1.1, { type: "sine", gain: 0.09 });
+    this.tone(1975.53, 0.8, { type: "sine", gain: 0.05, delay: 0.09 });
+    this.noise(0.18, 5200, { gain: 0.035, filterType: "highpass", delay: 0.04 });
   }
 };
 
@@ -1555,9 +2085,10 @@ function toast(text) {
 
 /* ---------------- progress, objective, hints ---------------- */
 function stage() {
-  if (state.escaped) return 6;
-  if (state.doorCodeKnown) return 5;
-  if (state.crystalIn || has("crystal")) return 4;
+  if (state.escaped) return 7;
+  if (state.doorCodeKnown) return 6;
+  if (state.crystalIn || (has("crystal") && has("starLens"))) return 5;
+  if (state.safeOpen || has("crystal") || state.musicSolved) return 4;
   if (state.safeRevealed) return 3;
   if (has("brassKey") || state.clockUnlocked) return 2;
   if (state.uv) return 1;
@@ -1567,8 +2098,9 @@ const OBJECTIVES = [
   "The desk drawer is locked with a keypad. Its code is hidden somewhere in this room.",
   "Under ultraviolet light, the star chart changed. Read it, then try the drawer.",
   "You have a brass key and a loose gear. The grandfather clock is waiting.",
-  "The clock moved a wall panel. A safe — its dials want dates Elias never forgot.",
-  "The crystal hums. The star projector has an empty socket and three turned rings.",
+  "The clock moved a wall panel and released the observatory alcove. First, the safe: its dials want dates Elias never forgot.",
+  "The crystal needs Mara's star lens. Enter the observatory alcove and wake her music box.",
+  "Crystal and lens together. Fit them to the star projector and turn its three rings home.",
   "The sky wrote four figures: 5286. The door keypad is by the door.",
   "Out, into the dawn."
 ];
@@ -1586,7 +2118,7 @@ const HINTS = [
   [
     "The drawer gave you two things. Both belong to the grandfather clock.",
     "Unlock the clock case with the brass key, fit the loose gear, then set the hands.",
-    "The photograph on the desk keeps the minute: 11:47. Set the clock to 11:47 and let it strike."
+    "The photograph on the desk keeps the minute: 11:47. Set the clock to 11:47 and let it strike. It will reveal the safe and release the alcove."
   ],
   [
     "Three dials, three dates. Elias wrote his important days down — check the ledger on the desk.",
@@ -1594,8 +2126,13 @@ const HINTS = [
     "Mara was born on the 24th of August; they married in '36. The safe combination is 24 · 8 · 36."
   ],
   [
-    "The crystal belongs in the star projector, in the socket on top.",
-    "Put the crystal in, then turn each star-ring until its brass star reaches the top mark.",
+    "The projector is blind without its lens. The clock's chord released the observatory alcove — use the button at the lower right of the scene.",
+    "In the alcove, read Mara's letter on the desk. It names the order in which her music-box bells must ring.",
+    "Ring moon, star, river, star, dawn. The lens case will open; take the star lens back to the projector."
+  ],
+  [
+    "The crystal and lens belong together in the star projector.",
+    "Fit both, then turn each star-ring until its brass star reaches the top mark.",
     "Rotate every ring so its bright star points straight up. The projection will show the door code."
   ],
   [
@@ -1660,6 +2197,21 @@ function syncScene() {
   stageEl.classList.toggle("crystal-in", state.crystalIn);
   stageEl.classList.toggle("projecting", state.ringsAligned);
   stageEl.classList.toggle("escaped", state.escaped);
+  stageEl.classList.toggle("in-alcove", state.area === "alcove");
+  stageEl.classList.toggle("music-solved", state.musicSolved);
+  const nav = $("#areaNavBtn");
+  const navReady = state.started && !state.escaped &&
+    (state.alcoveUnlocked || state.safeRevealed || state.area === "alcove");
+  nav.classList.toggle("show", navReady);
+  $("#areaNavText").textContent = state.area === "alcove"
+    ? "Back to workshop" : "Observatory alcove";
+  nav.setAttribute("aria-label", state.area === "alcove"
+    ? "Return to the workshop" : "Go to the observatory alcove");
+  nav.querySelector(".nav-arrow").textContent = state.area === "alcove" ? "←" : "→";
+  $("#areaLabel").textContent = state.area === "alcove"
+    ? "Observatory Alcove" : "Workshop";
+  $("#scene").setAttribute("aria-hidden", state.area === "alcove" ? "true" : "false");
+  $("#alcoveScene").setAttribute("aria-hidden", state.area === "alcove" ? "false" : "true");
   $("#drawerContents").setAttribute("opacity", state.drawerOpen ? "1" : "0");
   $("#clockLock").style.display = state.clockUnlocked ? "none" : "";
   $("#fittedGear").setAttribute("opacity", state.gearFitted ? "1" : "0");
@@ -1721,9 +2273,10 @@ function buildTicks(groupId, cx, cy, rOuter, rInner, width) {
     }));
   }
 }
-function buildDust() {
-  const layer = $("#dustLayer");
-  let seed = 424243;
+function buildDust(layerId, seedStart) {
+  const layer = document.getElementById(layerId || "dustLayer");
+  if (!layer || layer.childElementCount) return;
+  let seed = seedStart || 424243;
   const rand = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
   for (let i = 0; i < 42; i++) {
     const c = makeSvg("circle", {
@@ -1900,12 +2453,14 @@ $("#clockConfirm").addEventListener("click", () => {
     closeModal();
     state.timeSet = true;
     state.safeRevealed = true;
+    state.alcoveUnlocked = true;
     AudioBox.chime();
     window.setTimeout(() => AudioBox.slide(), 900);
     narrate("Eleven forty-seven. The clock strikes — not the hour, but a chord, " +
-            "warm as a held hand. Gears turn behind the wall, and a wooden panel " +
-            "slides aside to reveal a steel safe.");
-    toast("A wall panel slid aside — a safe!");
+            "warm as a held hand. Gears turn behind the wall: a wooden panel " +
+            "slides aside to reveal a steel safe, and somewhere to your right " +
+            "a second latch lets go. Mara's observatory alcove is open.");
+    toast("A safe revealed — and the observatory alcove unlocked");
     syncScene();
     save();
   } else {
@@ -1944,7 +2499,8 @@ $("#safeOpen").addEventListener("click", () => {
     giveItem("crystal");
     narrate("24 · 8 · 36 — Mara's birthday and the year she said yes. The safe " +
             "opens on a single object: a blue crystal, humming faintly against " +
-            "the steel. You lift it out with both hands.");
+            "the steel. You lift it out with both hands. The projector still " +
+            "needs Mara's star lens from the observatory alcove.");
     syncScene();
     save();
   } else {
@@ -2046,6 +2602,124 @@ function openProjector() {
   buildRings();
   openModal("projectorOverlay");
 }
+
+/* ---------------- observatory alcove + music box ---------------- */
+function goToArea(area) {
+  if (!state.started || state.escaped || state.area === area) return;
+  if (area === "alcove" && !state.alcoveUnlocked && !state.safeRevealed) {
+    AudioBox.error();
+    narrate("The alcove latch is held by the clock's mechanism. Something " +
+            "must strike the right minute before it lets go.");
+    return;
+  }
+  const veil = $("#stageVeil");
+  veil.classList.add("show");
+  AudioBox.whoosh();
+  window.setTimeout(() => {
+    state.area = area;
+    syncScene();
+    save();
+    if (area === "alcove") {
+      narrate(state.musicSolved
+        ? "Moonlight, brass and lavender. The alcove feels less like a room " +
+          "than a held breath — Mara's half of the workshop, kept exactly as she left it."
+        : "The alcove opens on moonlight: a telescope under a glass dome, " +
+          "Mara's desk, and a music box waiting beside a locked lens case.");
+    } else {
+      narrate("Back among the ticking clocks. Miso has not moved. " +
+              "The projector waits for crystal and lens together.");
+    }
+    window.setTimeout(() => veil.classList.remove("show"), 120);
+  }, 330);
+}
+$("#areaNavBtn").addEventListener("click", () => {
+  goToArea(state.area === "alcove" ? "workshop" : "alcove");
+});
+
+const BELLS = {
+  moon:  { label: "Moon",  freq: 523.25 },
+  star:  { label: "Star",  freq: 659.25 },
+  river: { label: "River", freq: 783.99 },
+  comet: { label: "Comet", freq: 587.33 },
+  dawn:  { label: "Dawn",  freq: 880.00 }
+};
+const MELODY = ["moon", "star", "river", "star", "dawn"];
+function renderMelody() {
+  $$("#melodyProgress span").forEach((dot, i) => {
+    dot.classList.toggle("lit", state.musicSolved || i < state.musicProgress);
+  });
+  $("#musicSub").textContent = state.musicSolved
+    ? "The lullaby rests complete. The lens case stands open, and the little bells seem pleased with themselves."
+    : state.letterRead
+      ? "Mara's words stay with you: moon, star, river, star, dawn."
+      : "Five porcelain bells guard the star lens. Mara left the order of her lullaby somewhere in this alcove.";
+}
+function openMusicBox() {
+  if (!state.musicSolved) state.musicProgress = 0;
+  renderMelody();
+  openModal("musicOverlay");
+}
+function ringBell(name, button) {
+  const bell = BELLS[name];
+  if (!bell) return;
+  AudioBox.bell(bell.freq);
+  if (button) {
+    button.classList.remove("ringing");
+    void button.offsetWidth;
+    button.classList.add("ringing");
+  }
+  if (state.musicSolved) {
+    narrate("The " + bell.label.toLowerCase() + " bell answers, clear and " +
+            "unhurried. The tune is complete; the lens is yours.");
+    return;
+  }
+  if (name === MELODY[state.musicProgress]) {
+    state.musicProgress += 1;
+    renderMelody();
+    if (state.musicProgress === MELODY.length) {
+      state.musicSolved = true;
+      state.musicProgress = 0;
+      window.setTimeout(() => {
+        AudioBox.melodyComplete();
+        window.setTimeout(() => AudioBox.unlock(), 980);
+        giveItem("starLens");
+        renderMelody();
+        narrate("Moon, star, river, star, dawn. The music box plays the " +
+                "lullaby back to you, whole and tender, and the lens case " +
+                "opens on Mara's star lens. You lift it out like a held moonbeam.");
+        toast("Taken: Star lens");
+        syncScene();
+        save();
+      }, 420);
+    } else {
+      narrate("The " + bell.label.toLowerCase() + " bell rings true. " +
+              state.musicProgress + " of " + MELODY.length +
+              " notes are awake; the next one is listening.");
+    }
+  } else {
+    const expected = BELLS[MELODY[state.musicProgress]].label.toLowerCase();
+    state.musicProgress = 0;
+    renderMelody();
+    window.setTimeout(() => AudioBox.error(), 260);
+    shakeModal("musicModal");
+    narrate("The " + bell.label.toLowerCase() + " bell sounds beautiful — " +
+            "and wrong. The tune folds itself away. " +
+            (state.letterRead
+              ? "Mara's order begins again with the " + expected + "."
+              : "Somewhere in the alcove, Mara wrote the order down."));
+  }
+  save();
+}
+$$("[data-bell]").forEach(btn => btn.addEventListener("click", () => {
+  ringBell(btn.dataset.bell, btn);
+}));
+$("#musicResetBtn").addEventListener("click", () => {
+  AudioBox.click();
+  state.musicProgress = 0;
+  renderMelody();
+  narrate("The bells settle. Silence, moonlight, and another chance to remember.");
+  save();
+});
 
 /* ---------------- room interactions ---------------- */
 function examine(action) {
@@ -2159,25 +2833,80 @@ function examine(action) {
       break;
     case "projector":
       if (!state.crystalIn) {
-        if (has("crystal")) {
+        if (has("crystal") && has("starLens")) {
           state.crystalIn = true;
-          state.inventory = state.inventory.filter(id => id !== "crystal");
-          if (state.selected === "crystal") state.selected = null;
-          AudioBox.hum();
-          narrate("The crystal settles into the projector's socket and the hum " +
-                  "deepens into a chord. Three star-rings wait, each turned " +
-                  "away from home.");
+          state.lensIn = true;
+          state.inventory = state.inventory.filter(
+            id => id !== "crystal" && id !== "starLens");
+          if (state.selected === "crystal" || state.selected === "starLens") {
+            state.selected = null;
+          }
+          AudioBox.lens();
+          window.setTimeout(() => AudioBox.hum(), 260);
+          narrate("Mara's lens clicks into its brass collar; the crystal " +
+                  "settles above it and the hum deepens into a chord. Three " +
+                  "star-rings wait, each turned away from home.");
           syncScene();
           save();
-          window.setTimeout(openProjector, 700);
+          window.setTimeout(openProjector, 760);
+        } else if (has("crystal")) {
+          AudioBox.error();
+          narrate("The crystal fits the socket, but the projector's eye is " +
+                  "empty: its star lens is missing, and without it the light " +
+                  "would scatter. Mara kept the lens in the observatory " +
+                  "alcove, guarded by her music box.");
+        } else if (has("starLens")) {
+          AudioBox.lens();
+          narrate("You hold Mara's lens over the projector and the candle " +
+                  "flame gathers into a point. Beautiful — but the socket " +
+                  "still needs its humming crystal from the safe.");
         } else {
-          narrate("Elias's star projector: a brass dome pricked with stars, and " +
-                  "an empty socket on top, exactly crystal-shaped. It needs " +
-                  "its heart before it can shine.");
+          narrate("Elias's star projector: a brass dome pricked with stars, " +
+                  "an empty crystal socket on top, and no lens in its eye. " +
+                  "It needs both its heart and its sight before it can shine.");
         }
       } else {
         openProjector();
       }
+      break;
+    case "alcoveReturn":
+      goToArea("workshop");
+      break;
+    case "telescope":
+      AudioBox.lens();
+      narrate(state.doorCodeKnown
+        ? "Through the telescope, dawn is only a rumour on the rooftops. " +
+          "The door code is already yours; go and spend it."
+        : "You put your eye to Mara's telescope. The moon fills the lens, " +
+          "cratered and calm, and for a moment the locked door feels very " +
+          "far below. Elias built clocks; Mara kept the sky honest.");
+      break;
+    case "alcoveLetter":
+      state.letterRead = true;
+      AudioBox.click();
+      openModal("letterOverlay");
+      narrate("Mara's handwriting is upright and amused, as if she expected " +
+              "someone to be locked in eventually. Moon, star, river, star, dawn.");
+      break;
+    case "musicBox":
+      openMusicBox();
+      narrate(state.musicSolved
+        ? "The music box rests open, its work done. Five little bells, " +
+          "one lullaby, and a lens now riding in your pocket."
+        : "A walnut music box with five porcelain bells. Behind it, a lens " +
+          "case is shut tight. The bells are labelled moon, star, river, " +
+          "comet and dawn — a tune is hiding in the names.");
+      break;
+    case "mirror":
+      narrate("The silver mirror gives you back a tired face, candlelit and " +
+              "determined. Behind your reflection, the dome window is full " +
+              "of stars. Mara checked her hair here; Elias checked the time " +
+              "in every polished surface he owned.");
+      break;
+    case "plant":
+      narrate("A night-blooming plant, open for an audience of one moon. " +
+              "Its single white flower smells of rain and sugar. Someone " +
+              "watered it recently — the soil is still dark.");
       break;
     case "door":
       if (state.escaped) return;
@@ -2256,10 +2985,10 @@ window.setInterval(() => {
 function rating() {
   const t = state.elapsed;
   const h = state.hintsUsed;
-  if (t <= 300 && h === 0) return ["S", "A flawless escape. Elias himself could not have done it faster."];
-  if (t <= 480 && h <= 2) return ["A", "Swift and sure — the workshop barely had time to miss you."];
-  if (t <= 780 && h <= 5) return ["B", "A fine escape, with only a little whispering from the walls."];
-  if (t <= 1200) return ["C", "Out before dawn, if not before the candle guttered."];
+  if (t <= 420 && h === 0) return ["S", "A flawless escape. Elias himself could not have done it faster."];
+  if (t <= 600 && h <= 2) return ["A", "Swift and sure — the workshop barely had time to miss you."];
+  if (t <= 900 && h <= 5) return ["B", "A fine escape, with only a little whispering from the walls."];
+  if (t <= 1320) return ["C", "Out before dawn, if not before the candle guttered."];
   return ["D", "The sun beat you to it — but a door opened is a door opened."];
 }
 function escape() {
@@ -2269,7 +2998,9 @@ function escape() {
   window.setTimeout(() => AudioBox.birds(), 1100);
   syncScene();
   narrate("5 · 2 · 8 · 6. The lock sighs, the oak door swings wide, and dawn " +
-          "pours in over fifty years of ticking. You are out.");
+          "pours in over fifty years of ticking. Behind you the projector's " +
+          "stars fade, the music box settles, and Miso pretends she knew the " +
+          "code all along. You are out.");
   const [grade, line] = rating();
   $("#ratingBig").textContent = grade;
   $("#ratingLine").textContent = line;
@@ -2317,7 +3048,7 @@ $("#startBtn").addEventListener("click", () => {
   closeModal();
   narrate("The workshop ticks around you: candlelight, old wood, a sleeping " +
           "cat, and a door that wants four digits. Elias hid the way out " +
-          "behind three locks. Start with the desk — and its lamp.");
+          "behind four locks, across two rooms. Start with the desk — and its lamp.");
   syncScene();
   save();
 });
@@ -2325,9 +3056,11 @@ function init() {
   scatterStars("windowStars", 70, 80, 218, 70, 300, 1.7);
   scatterStars("chartStars", 90, 308, 490, 278, 404, 1.5);
   scatterStars("projectionStars", 60, 756, 988, 62, 218, 1.8);
+  scatterStars("alcoveStars", 120, 326, 714, 66, 392, 1.9);
   buildTicks("clockTicks", 662, 196, 54, 46, 3);
   buildTicks("bigClockTicks", 110, 110, 86, 74, 4.4);
-  buildDust();
+  buildDust("dustLayer", 424243);
+  buildDust("alcoveDust", 918273);
   const resumed = load();
   $("#timer").textContent = formatTime(state.elapsed);
   if (resumed) {
